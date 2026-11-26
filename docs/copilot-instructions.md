@@ -31,6 +31,7 @@ as a question about a failed deployment or a drift report.
 - **The rules say what to do instead.** "No `ALTER` in the schema project" alone produces a refusal;
   "rename with `sp_rename` in a migration" produces the right change.
 - **Ownership is explicit.** The captured-columns list and the data classification belong to other
-  people. The instructions say so, so the agent flags a change instead of making it.
+  people. The instructions say so, so the agent flags a change instead of making it — and does not
+  regenerate a file derived from them just because the schema changed.
 - **Self-check before done.** The skill makes the build, both `-Check` scripts and the tests mandatory
   after every change, so the agent finds its own mistakes instead of the reviewer.

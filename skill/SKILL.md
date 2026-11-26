@@ -114,7 +114,8 @@ These produce no error, so check them deliberately.
 
 - **Never change a database by hand**, and never suggest it as a fix. The fix goes into the project.
 - **Never edit `Generated/` files, `database/cdc/captured-columns.json` or the data classification.**
-  The first are generated; the others have an owner outside the team.
+  The first are generated; the others have an owner outside the team. Capture configuration generated
+  from them is regenerated only when the owner delivers a new register, never because the schema changed.
 - **Never turn off a safety setting** (`BlockOnPossibleDataLoss`, `AllowTableRecreation`,
   `GenerateSmartDefaults`, `DropObjectsNotInSource`, `DoNotDropObjectTypes`) to make a deployment pass.
 - **Never put test data or DropAll in a protected environment.** `environments.json` rejects it; do not

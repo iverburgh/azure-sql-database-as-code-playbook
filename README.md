@@ -53,7 +53,7 @@ This playbook covers those cases.
 | Change data capture and schema changes, the transaction log, monitoring | [cdc-and-schema-changes.md](docs/cdc-and-schema-changes.md) | [Cdc.ps1](scripts/lib/Cdc.ps1), [monitoring-queries.sql](database/cdc/monitoring-queries.sql) |
 | Build, deploy report, data-loss and rebuild blockers, drift, the publish profile | [pipeline-and-deployment.md](docs/pipeline-and-deployment.md) | [Deployment.ps1](scripts/lib/Deployment.ps1), [Shop.Database.publish.xml](database/publish/Shop.Database.publish.xml), [pipelines](pipelines/database.yml) |
 | Rehearse the release on a copy of production, with safety guards | [schema-rehearsal.md](docs/schema-rehearsal.md) | [Rehearsal.ps1](scripts/lib/Rehearsal.ps1), [rehearse-schema-update.yml](pipelines/templates/rehearse-schema-update.yml) |
-| Index and statistics maintenance and cleanup outside the dacpac | [database-maintenance.md](docs/database-maintenance.md) | — |
+| Index and statistics maintenance, sequential keys, timeouts and cleanup outside the dacpac | [database-maintenance.md](docs/database-maintenance.md) | — |
 | Rules and a skill for Copilot | [copilot-instructions.md](docs/copilot-instructions.md) | [database.instructions.md](.github/instructions/database.instructions.md), [SKILL.md](skill/SKILL.md) |
 
 Then: [get started](docs/getting-started.md),

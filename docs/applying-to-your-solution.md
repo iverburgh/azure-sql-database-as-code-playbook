@@ -92,3 +92,20 @@ in your infrastructure code.
 Add [the instructions file](../.github/instructions/database.instructions.md) to your repository, and
 the [skill](../skill/SKILL.md) if you use one. See [Copilot instructions](copilot-instructions.md).
 Agree in the team that nobody changes a database by hand any more — the drift check will tell.
+
+## 9. Check the application side
+
+Two choices in the application code decide how the database behaves under load:
+
+- **Keys.** Give new insert-heavy tables an ever-increasing clustered key — a sequential GUID generated
+  in the application, `IDENTITY` or a `SEQUENCE` — and check existing tables with a random GUID as
+  clustered key for fragmentation. See
+  [sequential keys](database-maintenance.md#sequential-keys-for-insert-heavy-tables).
+- **Distributed locks.** A scheduled job that runs on every instance of a scaled-out application (a
+  timer-triggered function, a background service) must run on one at a time. The database you already
+  have can hold the lock: `sp_getapplock` takes a named application lock that is released when its
+  session or transaction ends, so a crashed instance cannot leave it behind. Libraries wrap it (in .NET,
+  for example, `DistributedLock.SqlServer`). Reference only the SQL Server provider, not an umbrella
+  package that brings every lock backend and its dependencies — and their vulnerabilities — along. Each
+  held lock keeps a connection open; for very frequent, short locks a cache such as Redis can suit
+  better.

@@ -125,6 +125,11 @@ Notes:
   whose name and tag mark them as rehearsal copies, but the role itself is broader.
 - Database users are not in the project (`DoNotDropObjectTypes`), so creating them is part of the
   infrastructure code or a one-time setup, not of the dacpac.
+- Review the grants periodically. Because security is not in the project, the deployment never removes
+  a grant and the drift check does not report one: a role an identity no longer uses, or a grant on a
+  table the code stopped reading, stays. List them (`sys.database_permissions` and
+  `sys.database_role_members`, joined to `sys.database_principals`), compare them with what each identity
+  needs, and remove the rest in the code that created them.
 - A firewall: the hosted agent needs access to the server. Prefer a private endpoint with self-hosted
   agents in the network; otherwise allow Azure services during the deployment only.
 

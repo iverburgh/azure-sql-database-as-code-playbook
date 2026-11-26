@@ -58,6 +58,17 @@ call `sp_cdc_enable_table` or `sp_cdc_disable_table` (the [migration rules](migr
 reject it), and the publish profile sets `DoNotAlterChangeDataCaptureObjects=True`. Enabling CDC and
 managing capture instances is an operational task of the owner, not part of a deployment.
 
+### Generated capture configuration
+
+Some setups generate the capture configuration — a seed script, a table of columns to capture — from the
+owner's register and the built schema. Unlike the generated migration runner, which you regenerate on
+every change, regenerating this file changes what is captured, so it belongs to the owner too: do it only
+when the owner delivers a new register and asks for it to be processed. A new, changed or dropped column
+is **not** a reason to regenerate it; the column follows with the owner's next delivery. Put that rule in
+the [agent instructions](copilot-instructions.md) explicitly: "the schema changed, so regenerate the
+generated file" is exactly the step an agent, or a tidy developer, takes otherwise — and it silently
+changes the change feed.
+
 ## The offline check
 
 [Test-CdcColumnChanges.ps1](../scripts/Test-CdcColumnChanges.ps1) compares the schema dacpac in

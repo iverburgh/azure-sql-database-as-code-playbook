@@ -44,6 +44,24 @@ It runs inside the deployment transaction, holding locks, and with CDC enabled t
 truncated until it is done. Batch large data moves outside the deployment. The
 [schema rehearsal](schema-rehearsal.md) on a copy of production shows the real duration.
 
+## A query that is fast on test times out on production
+
+The default command timeout is 30 seconds. A query that takes milliseconds on a test database can cross
+it on production data, and the user gets an error instead of a slow page. Paged lists are the usual
+suspect, deep pages first:
+
+- `OFFSET … FETCH` reads and sorts every row before the page, so every next page is slower;
+- loading a whole aggregate per row adds a join for every child collection, even when the list shows
+  only a few columns — project the columns the list needs;
+- sorting on a column that is not unique makes the order non-deterministic: rows show up on two pages,
+  or on none. Add the key as the last sort column;
+- for long lists, index the common sort orders, or page by key (`WHERE Key > @last`) instead of by
+  offset.
+
+Raise a timeout per operation, where a measured duration justifies it, never globally; see
+[timeouts](database-maintenance.md#timeouts-for-long-running-jobs). Watch query durations in production:
+a query at 29 of its 30 seconds is the next incident.
+
 ## Hand-editing a generated file
 
 `RunMigrations.sql`, `InitMigrations.sql` and `ColumnDescriptions.sql` are regenerated from their source.

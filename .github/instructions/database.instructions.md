@@ -19,7 +19,7 @@ applyTo: 'database/**, scripts/**, pipelines/**'
 - Seed data is a `MERGE` on a stable key: reference data in `Shop.Database.ReferenceData`, per-environment configuration in `seed-configuration/`, test data in `Shop.Database.TestData`. Never a plain `INSERT`.
 - Never put test data or `DropAll` in an environment marked `protected` in `database/environments.json`.
 - Every table and column has a description in `database/Shop.Database/ColumnDescriptions.json`. Add descriptions in the same change as the column.
-- Never edit `database/cdc/captured-columns.json` or the data classification; their owners change them. Flag a change to a captured column instead.
+- Never edit `database/cdc/captured-columns.json` or the data classification; their owners change them. Never regenerate capture configuration derived from them because the schema changed; only when the owner delivers a new register and asks for it. Flag a change to a captured column instead.
 - Never set `BlockOnPossibleDataLoss`, `DropObjectsNotInSource`, `GenerateSmartDefaults` or `DoNotAlterChangeDataCaptureObjects` differently to make a deployment pass.
 - Users, roles and permissions are not in the project; the platform creates them.
 - Every external call in `scripts/` goes through `Invoke-AzCli` or `Invoke-SqlPackage`, so the tests can fake it. Every entry script that changes something supports `-WhatIf`.
